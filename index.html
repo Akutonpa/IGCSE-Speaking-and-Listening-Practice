@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IGCSE 0500 · Speaking & Listening Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #07090f; color: #e2e8f0; font-family: 'Outfit', system-ui, sans-serif; min-height: 100vh; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 3px; }
+
+  #header { border-bottom: 1px solid #1a2540; background: #0c1120; padding: 0 24px; position: sticky; top: 0; z-index: 10; }
+  #header-inner { max-width: 700px; margin: 0 auto; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+  #logo { display: flex; align-items: center; gap: 12px; }
+  #logo-icon { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #1d4ed8, #3b82f6); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  #logo-title { font-size: 13px; font-weight: 600; line-height: 1.2; }
+  #logo-sub { font-size: 11px; color: #64748b; letter-spacing: 0.04em; }
+  #main { max-width: 680px; margin: 0 auto; padding: 32px 20px 100px; }
+
+  .phase { display: none; }
+  .phase.active { display: block; animation: fadeUp 0.35s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card { background: #101828; border: 1px solid #1a2540; border-radius: 12px; padding: 24px; margin-bottom: 14px; }
+  .card-ghost { background: transparent; border: 1px solid #1a2540; border-radius: 12px; padding: 24px; margin-bottom: 14px; }
+
+  .lbl { display: block; color: #64748b; font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 8px; }
+  .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .muted { color: #64748b; }
+  .dim { color: #94a3b8; }
+
+  input, textarea {
+    width: 100%; background: #080d18; border: 1px solid #1a2540; border-radius: 8px;
+    color: #e2e8f0; padding: 11px 14px; font-size: 14px; font-family: inherit;
+    outline: none; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input:focus, textarea:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.12); }
+  textarea { resize: none; line-height: 1.7; }
+
+  .btn { background: #1d4ed8; color: white; border: none; border-radius: 8px; padding: 11px 22px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: opacity 0.15s, transform 0.1s; }
+  .btn:hover:not(:disabled) { opacity: 0.85; }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .btn-full { width: 100%; }
+  .btn-ghost { background: transparent; color: #94a3b8; border: 1px solid #1a2540; border-radius: 8px; padding: 7px 14px; font-size: 12px; cursor: pointer; font-family: inherit; transition: opacity 0.15s; }
+  
+  .btn-mic-lg { width: 88px; height: 88px; border-radius: 50%; background: #0b1d42; border: 3px solid #3b82f6; font-size: 30px; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+  .btn-mic-lg.rec { background: #3b0a0a; border-color: #ef4444; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(239,68,68,0.5)} 70%{box-shadow:0 0 0 14px rgba(239,68,68,0)} 100%{box-shadow:0 0 0 0 rgba(239,68,68,0)} }
+
+  .tab-row { display: flex; gap: 8px; margin-bottom: 20px; }
+  .tab { flex: 1; padding: 11px 8px; border-radius: 8px; cursor: pointer; border: 1px solid #1a2540; background: #0c1120; color: #94a3b8; font-size: 13px; font-weight: 500; font-family: inherit; transition: all 0.15s; }
+  .tab.active { border-color: #3b82f6; background: #0d1e3d; color: #93c5fd; }
+
+  #chat-thread { margin-bottom: 20px; }
+  .msg { margin-bottom: 16px; animation: fadeUp 0.3s ease; }
+  .msg-lbl { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .bubble-ex { background: #090f20; border: 1px solid #1a3a6e; border-left: 3px solid #3b82f6; border-radius: 0 10px 10px 0; padding: 14px 18px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; line-height: 1.75; color: #c8d8ef; max-width: 88%; }
+  .bubble-st { background: #071610; border: 1px solid #143d22; border-right: 3px solid #16a34a; border-radius: 10px 0 0 10px; padding: 14px 18px; font-size: 14px; line-height: 1.7; color: #c8e8d4; max-width: 88%; margin-left: auto; }
+
+  #prog-bar { display: flex; gap: 5px; margin-bottom: 28px; }
+  .seg { flex: 1; height: 3px; border-radius: 2px; background: #1a2540; }
+  .seg.done { background: #3b82f6; }
+  .seg.all { background: #22c55e; }
+
+  #timer-box { font-family: monospace; font-size: 18px; font-weight: bold; color: #ef4444; margin-bottom: 10px; text-align: center; }
+  
+  .fb-sec { border-radius: 0 12px 12px 0; padding: 20px 22px; margin-bottom: 14px; border-left: 4px solid #3b82f6; background: #0a1428; }
+  .err { color: #ef4444; font-size: 13px; margin-bottom: 12px; display: none; }
+  .err.on { display: block; }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <div id="header-inner">
+    <div id="logo">
+      <div id="logo-icon">🎙</div>
+      <div>
+        <div id="logo-title">IGCSE 0500</div>
+        <div id="logo-sub">Speaking &amp; Listening Examiner</div>
+      </div>
+    </div>
+    <button class="btn-ghost" id="new-sess-btn" style="display:none" onclick="location.reload()">↩ Reset</button>
+  </div>
+</div>
+
+<div id="main">
+
+  <div class="phase active" id="phase-setup">
+    <div class="card">
+      <label class="lbl">Anthropic API Key</label>
+      <input type="password" id="inp-key" placeholder="sk-ant-..." />
+      <p class="muted" style="font-size:12px;margin:8px 0 20px">Key is used locally and never stored.</p>
+      
+      <label class="lbl">Student Name</label>
+      <input type="text" id="inp-name" placeholder="e.g. Alex" style="margin-bottom:20px" />
+      
+      <label class="lbl">Talk Topic</label>
+      <input type="text" id="inp-topic" placeholder="e.g. Solar Energy in Schools" style="margin-bottom:24px" />
+      
+      <button class="btn btn-full" onclick="startApp()">Start Practice Session →</button>
+    </div>
+  </div>
+
+  <div class="phase" id="phase-talk">
+    <div class="lbl">Step 1: The Talk</div>
+    <h2 class="serif" id="talk-title" style="font-size:24px;margin-bottom:20px"></h2>
+    
+    <div class="tab-row">
+      <button class="tab active" id="tab-type" onclick="setTalkMode('type')">Type Summary</button>
+      <button class="tab" id="tab-speak" onclick="setTalkMode('speak')">Speak Aloud</button>
+    </div>
+
+    <div id="talk-input-container">
+      <textarea id="inp-talk" rows="8" placeholder="Paste your talk points here..."></textarea>
+    </div>
+
+    <div id="talk-record-container" style="display:none; text-align:center; padding:20px;">
+       <button class="btn-mic-lg" id="btn-rec-talk" onclick="toggleTalkMic()">🎙</button>
+       <p class="muted" style="margin-top:10px">Deliver your 3-4 minute talk then click stop.</p>
+       <div id="talk-transcript" style="font-style:italic; margin-top:10px; color:#93c5fd; font-size:13px"></div>
+    </div>
+
+    <button class="btn btn-full" style="margin-top:20px" onclick="submitTalk()">Begin Conversation →</button>
+  </div>
+
+  <div class="phase" id="phase-conv">
+    <div id="timer-box">08:00</div>
+    <div id="prog-bar">
+        <div class="seg" id="s1"></div><div class="seg" id="s2"></div><div class="seg" id="s3"></div><div class="seg" id="s4"></div><div class="seg" id="s5"></div>
+    </div>
+    
+    <div id="chat-thread"></div>
+    
+    <div id="typing-indicator" style="display:none; margin-bottom:15px;" class="muted">Examiner is thinking...</div>
+
+    <div id="resp-area" class="card">
+      <textarea id="inp-resp" rows="3" placeholder="Speak or type your response..."></textarea>
+      <div style="display:flex; gap:10px; margin-top:10px">
+        <button class="btn" style="flex:1" onclick="sendResponse()">Send Response</button>
+        <button class="btn-ghost" id="mic-resp" onclick="toggleRespMic()">🎙 Mic</button>
+      </div>
+    </div>
+
+    <div id="end-card" style="display:none; text-align:center" class="card">
+        <h3 class="serif" style="font-size:22px; margin-bottom:15px">Conversation Concluded</h3>
+        <button class="btn" onclick="generateFeedback()">View Examiner Feedback</button>
+    </div>
+  </div>
+
+  <div class="phase" id="phase-fb">
+    <h2 class="serif" style="text-align:center; margin-bottom:30px">Assessment Feedback</h2>
+    <div id="fb-results"></div>
+    <button class="btn btn-full" style="margin-top:20px" onclick="location.reload()">New Session</button>
+  </div>
+
+</div>
+
+<script>
+let S = { 
+    apiKey: "", name: "", topic: "", talkContent: "", 
+    convo: [], count: 0, timeLeft: 480, 
+    timer: null, talkMode: 'type', isRecording: false 
+};
+
+// --- SYSTEM PROMPTS ---
+const ESYS = `You are a Cambridge IGCSE 0500 Speaking Examiner. 
+1. Ask ONE question per turn.
+2. Neutral acknowledgement first (e.g. "Thank you.") then the question.
+3. After exactly 5 student responses, say: "Thank you very much. That brings us to the end of our conversation today."`;
+
+const FSYS = `You are a Cambridge IGCSE 0500 examiner. Provide feedback:
+**Criterion 1: Content and Structure (Max 10)**
+**Criterion 2: Vocabulary and Control (Max 10)**
+**What Went Well**
+**Examiner's Tips**`;
+
+// --- CORE FUNCTIONS ---
+function startApp() {
+    S.apiKey = document.getElementById('inp-key').value;
+    S.name = document.getElementById('inp-name').value;
+    S.topic = document.getElementById('inp-topic').value;
+    if(!S.apiKey || !S.name || !S.topic) return alert("Please fill all fields");
+    
+    document.getElementById('talk-title').innerText = `${S.name}: ${S.topic}`;
+    showPhase('phase-talk');
+}
+
+function showPhase(id) {
+    document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function setTalkMode(m) {
+    S.talkMode = m;
+    document.getElementById('tab-type').classList.toggle('active', m==='type');
+    document.getElementById('tab-speak').classList.toggle('active', m==='speak');
+    document.getElementById('talk-input-container').style.display = m==='type' ? 'block' : 'none';
+    document.getElementById('talk-record-container').style.display = m==='speak' ? 'block' : 'none';
+}
+
+async function submitTalk() {
+    if(S.talkMode === 'type') S.talkContent = document.getElementById('inp-talk').value;
+    showPhase('phase-conv');
+    startTimer();
+    triggerExaminer();
+}
+
+// --- TIMER ---
+function startTimer() {
+    S.timer = setInterval(() => {
+        S.timeLeft--;
+        let m = Math.floor(S.timeLeft/60);
+        let s = S.timeLeft % 60;
+        document.getElementById('timer-box').innerText = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        if(S.timeLeft <= 0) clearInterval(S.timer);
+    }, 1000);
+}
+
+// --- API CALL ---
+async function callAPI(messages, sys) {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "x-api-key": S.apiKey,
+            "anthropic-version": "2023-06-01",
+            "anthropic-dangerous-direct-browser-access": "true"
+        },
+        body: JSON.stringify({
+            model: "claude-3-5-sonnet-20240620",
+            max_tokens: 1000,
+            system: sys,
+            messages: messages
+        })
+    });
+    const d = await r.json();
+    if(d.error) throw new Error(d.error.message);
+    return d.content[0].text;
+}
+
+async function triggerExaminer() {
+    document.getElementById('typing-indicator').style.display = 'block';
+    let history = S.convo.map(m => ({role: m.role==='ex'?'assistant':'user', content: m.txt}));
+    if(history.length === 0) history.push({role:'user', content: `Start conversation for topic "${S.topic}" based on these notes: ${S.talkContent}`});
+    
+    try {
+        const reply = await callAPI(history, ESYS);
+        document.getElementById('typing-indicator').style.display = 'none';
+        addMessage('ex', reply);
+    } catch(e) { alert(e.message); }
+}
+
+function addMessage(role, txt) {
+    const thread = document.getElementById('chat-thread');
+    const msg = document.createElement('div');
+    msg.className = 'msg';
+    msg.innerHTML = `<div class="msg-lbl ${role}">${role==='ex'?'🎓 Examiner':'👤 '+S.name}</div>
+                     <div class="bubble-${role}">${txt}</div>`;
+    thread.appendChild(msg);
+    S.convo.push({role, txt});
+    window.scrollTo(0, document.body.scrollHeight);
+}
+
+async function sendResponse() {
+    const val = document.getElementById('inp-resp').value;
+    if(!val) return;
+    document.getElementById('inp-resp').value = '';
+    addMessage('st', val);
+    S.count++;
+    if(S.count <= 5) document.getElementById(`s${S.count}`).classList.add('done');
+    
+    if(S.count >= 5) {
+        document.getElementById('resp-area').style.display = 'none';
+        document.getElementById('end-card').style.display = 'block';
+        addMessage('ex', "Thank you very much. That brings us to the end of our conversation today.");
+    } else {
+        triggerExaminer();
+    }
+}
+
+async function generateFeedback() {
+    showPhase('phase-fb');
+    document.getElementById('fb-results').innerHTML = "<p>Analyzing your performance...</p>";
+    const transcript = S.convo.map(m => `${m.role}: ${m.txt}`).join("\n");
+    try {
+        const feedback = await callAPI([{role:'user', content: transcript}], FSYS);
+        document.getElementById('fb-results').innerHTML = feedback.split('\n').map(line => `<div class="fb-sec">${line}</div>`).join('');
+    } catch(e) { alert(e.message); }
+}
+
+// --- SPEECH RECOGNITION ---
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(Recognition) {
+    const rec = new Recognition();
+    rec.continuous = true;
+    rec.onresult = (e) => {
+        const t = e.results[e.results.length-1][0].transcript;
+        if(S.phase === 'talk') document.getElementById('talk-transcript').innerText += t;
+        else document.getElementById('inp-resp').value += t;
+    };
+
+    window.toggleTalkMic = () => {
+        S.phase = 'talk';
+        if(!S.isRecording) { rec.start(); S.isRecording=true; document.getElementById('btn-rec-talk').classList.add('rec'); }
+        else { rec.stop(); S.isRecording=false; document.getElementById('btn-rec-talk').classList.remove('rec'); S.talkContent = document.getElementById('talk-transcript').innerText; }
+    };
+
+    window.toggleRespMic = () => {
+        S.phase = 'conv';
+        if(!S.isRecording) { rec.start(); S.isRecording=true; document.getElementById('mic-resp').style.color = "red"; }
+        else { rec.stop(); S.isRecording=false; document.getElementById('mic-resp').style.color = "white"; }
+    };
+}
+</script>
+</body>
+</html>
